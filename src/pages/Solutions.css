@@ -1,0 +1,174 @@
+/* ── Page Hero ─────────────────────────────────── */
+.page-hero {
+  padding-top: 8rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ── Section layouts ───────────────────────────── */
+.scada-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.scada-content { max-width: 560px; }
+
+.plc-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.plc-content { }
+
+.data-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.data-content { max-width: 620px; }
+
+/* Feature list */
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 1.5rem;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.feature-list li svg { flex-shrink: 0; margin-top: 3px; }
+
+/* ── Trend Graph ───────────────────────────────── */
+.trend-wrapper {
+  padding: 1.5rem;
+}
+
+.trend-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.trend-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trend-tag {
+  font-size: 0.65rem;
+  padding: 3px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  color: var(--text-muted);
+}
+
+.trend-svg {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: rgba(0,229,255,0.02);
+}
+
+.trend-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ── PLC SVG ──────────────────────────────────── */
+.plc-svg {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* ── Data Table ───────────────────────────────── */
+.data-table-wrapper {
+  overflow-x: auto;
+  padding: 0;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(0,229,255,0.02);
+}
+
+.data-row {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+
+.data-row:last-child { border-bottom: none; }
+
+.data-row:hover {
+  background: rgba(0,229,255,0.05);
+  box-shadow: inset 3px 0 0 var(--cyan-bright);
+}
+
+.data-row td {
+  padding: 11px 16px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.row-ts  { color: var(--text-muted); font-size: 0.8rem; }
+.row-tag { color: var(--cyan-bright); }
+.row-val { color: var(--text-primary); font-weight: 600; }
+.row-unit{ color: var(--text-muted); }
+
+.row-src {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.row-src--sql-server { color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.05); }
+.row-src--excel-log  { color: #34d399; border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.05); }
+.row-src--ms-access  { color: #f472b6; border-color: rgba(244,114,182,0.3); background: rgba(244,114,182,0.05); }
+
+/* Responsive */
+@media (max-width: 800px) {
+  .plc-section { grid-template-columns: 1fr; }
+  .plc-svg { max-width: 100%; }
+}

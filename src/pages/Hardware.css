@@ -1,0 +1,140 @@
+/* ── Cabinet Section ────────────────────────────── */
+.cabinet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+
+.cabinet-svg-wrap {
+  position: relative;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: crosshair;
+  max-width: 520px;
+  margin: 0 auto;
+  border-color: rgba(0,229,255,0.15);
+}
+
+.cabinet-svg-wrap:hover {
+  border-color: rgba(0,229,255,0.35);
+  box-shadow: 0 0 60px rgba(0,229,255,0.06), var(--glow-card);
+}
+
+.cabinet-svg {
+  width: 100%;
+  max-width: 420px;
+}
+
+.cabinet-svg-hint {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-top: 0.75rem;
+  opacity: 0.6;
+}
+
+/* Cabinet detail grid */
+.cabinet-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.spec-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.spec-card {
+  padding: 1.25rem;
+  border: 1px solid var(--border-card);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spec-card:hover {
+  border-color: var(--spec-color, var(--cyan-bright));
+  box-shadow: 0 0 20px rgba(0,229,255,0.06);
+}
+
+.spec-card__value {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.spec-card__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.spec-card__desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ── Process steps ───────────────────────────────── */
+.process-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 5rem;
+  padding-bottom: 6rem;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.process-step {
+  padding: 1.5rem;
+  border: 1px solid var(--border-card);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.process-step:hover {
+  border-color: var(--border-cyan);
+  transform: translateY(-4px);
+}
+
+.process-step__num {
+  font-size: 0.7rem;
+  color: var(--cyan-bright);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+}
+
+.process-step__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.process-step__desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .cabinet-spec-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .spec-cards { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+}

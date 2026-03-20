@@ -1,0 +1,333 @@
+/* ── SYSTEM UPGRADES LAYOUT ───────────────────────── */
+.upgrades-page {
+  padding-top: 120px;
+  min-height: 100vh;
+}
+
+/* ── Hero ─────────────────────────────────────────── */
+.upgrades-hero {
+  padding: 4rem 2rem 6rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.upgrades-hero__title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.upgrades-hero__desc {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ── Modernization Benefits ───────────────────────── */
+.modernization-section {
+  padding: 5rem 2rem;
+  background: rgba(167, 139, 250, 0.02);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 3rem auto 0;
+}
+
+.benefit-card {
+  padding: 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.benefit-card__icon {
+  color: var(--cyan-bright);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.benefit-card__text {
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ── Platforms Grid ───────────────────────────────── */
+.platforms-section {
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.platform-card {
+  padding: 2.5rem;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.platform-card h3 {
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 1rem;
+}
+
+.platform-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+  flex-grow: 1;
+}
+
+.platform-list li {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.5rem 0;
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.platform-list li::before {
+  content: '→';
+  color: var(--amber-mid);
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .platforms-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Upgrades List & Process ──────────────────────── */
+.process-section {
+  padding: 6rem 2rem;
+  background: rgba(0,0,0,0.2);
+}
+
+.process-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.split-list h3 {
+  font-size: 1.75rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.checklist li svg {
+  color: var(--cyan-bright);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .process-layout { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+/* ── Deep Dive SCADA / PLC / Panels ───────────────── */
+.deep-dive-section {
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.deep-dive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.dd-card {
+  padding: 2.5rem;
+  border-radius: var(--radius-base);
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.05), transparent);
+  border: 1px solid var(--border-subtle);
+}
+
+.dd-card h3 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.dd-card p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.dd-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.dd-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cyan-bright);
+  background: rgba(0,229,255,0.05);
+  border: 1px solid rgba(0,229,255,0.2);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .deep-dive-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Why Choose Us (Benefits) ─────────────────────── */
+.why-choose-us {
+  padding: 6rem 2rem;
+  background: rgba(167, 139, 250, 0.02);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.wcu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 4rem auto 0;
+}
+
+.wcu-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 2.5rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.wcu-num {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--amber-mid);
+  margin-bottom: 1rem;
+}
+
+.wcu-title {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.wcu-desc {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .wcu-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Brands ───────────────────────────────────────── */
+.brands-section {
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.brand-card {
+  padding: 2.5rem;
+  border: 1px solid var(--border-card);
+  background: rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.brand-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .brands-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Final CTA ────────────────────────────────────── */
+.upgrade-cta {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: linear-gradient(180deg, transparent, rgba(167, 139, 250, 0.05));
+  border-top: 1px solid var(--border-subtle);
+}
+
+.upgrade-cta h2 {
+  font-size: 2.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.upgrade-cta p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+}

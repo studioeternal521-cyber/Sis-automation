@@ -1,0 +1,93 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg-void);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+}
+
+.preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: min(300px, 80vw);
+}
+
+/* ── Minimal Robotic Graphic ────────────── */
+.preloader-graphic {
+  width: 150px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-brand-svg {
+  width: 100%;
+  height: auto;
+  transform-origin: center;
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.3));
+}
+
+/* ── Status Text ────────────────────────── */
+.preloader-status {
+  text-align: center;
+  height: 20px; /* fixed height to prevent layout shift */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-text {
+  font-size: 0.8rem;
+  color: var(--cyan-bright);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.preloader-dots {
+  color: var(--cyan-bright);
+  animation: blink 1s infinite steps(4, end);
+}
+
+@keyframes blink {
+  0%   { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+/* ── Minimal Progress Bar ───────────────── */
+.preloader-progress {
+  width: 100%;
+}
+
+.progress-track {
+  height: 2px;
+  background: rgba(0, 229, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--cyan-bright);
+  box-shadow: 0 0 8px var(--cyan-bright);
+}
+
+/* ── App fade-in ─────────────────────────── */
+.opacity-fade-in {
+  animation: fadeInApp 0.8s ease forwards;
+}
+
+@keyframes fadeInApp {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}

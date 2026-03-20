@@ -1,0 +1,273 @@
+/* ============================================================
+   SIS AUTOMATIONS — GLOBAL DESIGN SYSTEM
+   Dark World / Industrial Intelligence — Specify Aesthetic
+   ============================================================ */
+
+/* ── Google Fonts fallback (already loaded via index.html) ── */
+:root {
+  /* Core palette — very dark, purple-tinted (Specify-inspired) */
+  --bg-void:        #08080d;
+  --bg-deep:        #0c0b12;
+  --bg-surface:     #100e18;
+  --bg-elevated:    #16132060;
+  --bg-card:        #1a1628;
+
+  /* Accent — Violet (primary, Specify-inspired) */
+  --cyan-bright:    #a78bfa;
+  --cyan-mid:       #7c3aed;
+  --cyan-dim:       #4c1d95;
+  --cyan-ghost:     rgba(167,139,250,0.08);
+
+  /* Accent — Amber (secondary) */
+  --amber-bright:   #f472b6;
+  --amber-mid:      #db2777;
+  --amber-ghost:    rgba(244,114,182,0.08);
+
+  /* Text */
+  --text-primary:   #f0eeff;
+  --text-secondary: #9080b0;
+  --text-muted:     #4a3d6a;
+  --text-mono:      #a78bfa;
+
+  /* Glow utilities - REDUCED */
+  --glow-cyan:      0 0 10px rgba(167,139,250,0.3), 0 0 30px rgba(167,139,250,0.1);
+  --glow-cyan-sm:   0 0 4px rgba(167,139,250,0.4);
+  --glow-amber:     0 0 10px rgba(244,114,182,0.3), 0 0 30px rgba(244,114,182,0.1);
+  --glow-card:      0 2px 20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(167,139,250,0.03);
+
+  /* Borders */
+  --border-subtle:  rgba(167,139,250,0.08);
+  --border-cyan:    rgba(167,139,250,0.3);
+  --border-card:    rgba(167,139,250,0.12);
+
+  /* Typography */
+  --font-sans:      'Outfit', system-ui, sans-serif;
+  --font-mono:      'Share Tech Mono', 'Courier New', monospace;
+
+  /* Spacing scale */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 5rem;
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+
+  /* Transitions */
+  --transition-fast:   0.15s ease;
+  --transition-base:   0.3s ease;
+  --transition-slow:   0.6s ease;
+
+  /* Z-layers */
+  --z-preloader: 9999;
+  --z-navbar:    1000;
+  --z-overlay:   500;
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan-mid); }
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection { background: rgba(0,229,255,0.25); color: var(--cyan-bright); }
+
+/* ── Typography helpers ─────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-sans); font-weight: 700; line-height: 1.15; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ── Utility classes ────────────────────────────────────────── */
+.mono     { font-family: var(--font-mono); }
+.text-cyan  { color: var(--cyan-bright); }
+.text-amber { color: var(--amber-bright); }
+
+.section {
+  padding: var(--space-3xl) var(--space-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-full {
+  padding: var(--space-3xl) var(--space-xl);
+}
+
+.label-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--cyan-bright);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border: 1px solid var(--border-cyan);
+  border-radius: 100px;
+  background: var(--cyan-ghost);
+  margin-bottom: 1.5rem;
+}
+
+.section-heading {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+/* ── Tags & Badges ───────────────────────────────────────────── */
+.glass-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transition: background 0.3s ease, color 0.3s ease;
+  cursor: default;
+}
+
+.glass-tag:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.glass-tag__badge {
+  background: var(--cyan-bright);
+  color: var(--bg-void);
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--glow-cyan-sm);
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  background: rgba(13, 17, 23, 0.8);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-base);
+  backdrop-filter: blur(10px);
+  z-index: 2;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  transition: all var(--transition-base);
+}
+
+.btn-secondary:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.03);
+}
+
+/* ── Glass card ─────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(13,17,23,0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glow-card);
+}
+
+/* ── Glow dot (used for status) ─────────────────────────────── */
+.glow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 6px #00ff88, 0 0 14px rgba(0,255,136,0.5);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── Reveal animation classes (applied by GSAP) ─────────────── */
+.reveal { opacity: 0; transform: translateY(50px); }
+
+/* ── Page transition wrapper ────────────────────────────────── */
+.page-enter { animation: pageFadeIn 0.6s ease forwards; }
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Noise overlay (subtle grain texture) ───────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9998;
+}
